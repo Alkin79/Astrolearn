@@ -1,0 +1,28 @@
+CARA MEMASANG ASTROLEARN DI LUAR CLAUDE (Vercel + Gemini)
+
+Isi folder:
+  index.html     aplikasi
+  api/ai.js      server perantara AI
+  package.json   pengaturan server
+
+1. API key: buka https://aistudio.google.com, masuk dengan akun Google (18+),
+   pilih "Get API key", buat key, lalu salin. Jangan tempel key di file mana pun.
+2. GitHub: buat akun di https://github.com, buat repository baru, lalu unggah
+   semua isi folder ini. Folder "api" harus tetap ada (ai.js di dalamnya).
+3. Vercel: buka https://vercel.com, masuk dengan GitHub, "Add New" > "Project",
+   pilih repository tadi.
+4. Sebelum Deploy, buka "Environment Variables" dan isi:
+     Name : GEMINI_API_KEY
+     Value: (API key dari langkah 1)
+5. Klik Deploy. Buka alamat https://....vercel.app di Chrome atau Safari HP,
+   lalu izinkan kamera.
+
+Jika AI gagal:
+  "API key belum diisi"  -> cek langkah 4, lalu Redeploy.
+  Kode server_404        -> model sudah diganti Google. Tambahkan variable
+                            GEMINI_MODEL berisi nama model Flash terbaru.
+  Kode server_400/403    -> API key salah atau tidak aktif.
+  "Terlalu banyak permintaan" -> kuota gratis habis, coba lagi nanti.
+
+Catatan: siapa pun yang tahu alamat aplikasimu bisa memakai kuota AI-mu.
+Jangan sebar alamatnya terlalu luas.
